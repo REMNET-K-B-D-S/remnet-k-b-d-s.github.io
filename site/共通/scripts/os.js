@@ -40,7 +40,7 @@
     { folder: '文献・問い', icon: '📚' },
     { folder: '制作', icon: '🛠', list: 'lab' },
     { id: 'works', icon: '🖼', label: '作品' },
-    { folder: 'つながり', icon: '🔗' },
+    { folder: 'つながり', icon: '🔗', label: 'Links' },
     { id: 'contact', icon: '✉', label: '連絡先' },
     { id: 'search', icon: '🔍', label: '検索' },
   ];
@@ -83,7 +83,7 @@
     if (key.startsWith('folder:')) {
       const g = key.slice(7), d = DESKTOP.find(x => x.folder === g); if (!d) return null;
       const n = folderItems(g).length;
-      return { icon: '📂', title: g, wide: true, html: folderHTML(g, d.view || 'list'), status: `${n} 個のオブジェクト`,
+      return { icon: '📂', title: d.label || g, wide: true, html: folderHTML(g, d.view || 'list'), status: `${n} 個のオブジェクト`,
         menu: `<span>File</span><span>View:</span><button class="mb" data-act="view-list">≣ 詳細</button><button class="mb" data-act="view-tile">▦ カード</button>` };
     }
     const p = byId.get(key); if (!p) return null;
@@ -257,7 +257,7 @@
 
   /* ---------- デスクトップ・スタートメニュー・時計 ---------- */
   function keyOf(d) { return d.href ? 'href:' + d.href : d.folder ? 'folder:' + d.folder : d.id; }
-  function nameOf(d) { return d.folder || d.label || byId.get(d.id)?.title; }
+  function nameOf(d) { return d.label || d.folder || byId.get(d.id)?.title; }
   function buildDesktop() {
     const ul = $('#icons'); ul.replaceChildren();
     for (const d of DESKTOP) {
