@@ -124,6 +124,10 @@
     "public": "index.html"
   },
   {
+    "source": "site/classic.html",
+    "public": "classic.html"
+  },
+  {
     "source": "site/.nojekyll",
     "public": ".nojekyll"
   },

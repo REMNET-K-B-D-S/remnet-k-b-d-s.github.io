@@ -1,0 +1,19 @@
+/* 過去のHPデザイン（classic.html）だけの手直し。本文ページには読み込まない。 */
+.classic .edition{font-size:11px;color:var(--補足);border:1px solid var(--線);border-radius:4px;padding:4px 8px;white-space:nowrap}
+.classic .to-os{font-size:12px;text-decoration:none;border:1px solid var(--紫);border-radius:4px;padding:7px 11px;white-space:nowrap}
+.classic .to-os:hover{background:var(--薄い面)}
+.classic .settings-mode{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:13px 0;font-size:13px}
+.classic .settings-mode .mode-group button{font-size:12px;padding:6px 10px}
+/* スマホ：一覧は本文を押し下げず、左から重なる引き出しにする（最初は閉じている） */
+@media(max-width:740px){
+ .classic .top-actions{width:auto;flex-wrap:nowrap}
+ .classic .edition,.classic .to-os span{display:none}
+ .classic .to-os{padding:6px 9px;font-size:11px}
+ .classic .header-left{min-width:0;flex:1}
+ .classic .app,.classic.app{max-width:100vw}
+ .classic .topbar{flex-wrap:nowrap}
+ .classic .brand{overflow:hidden;text-overflow:ellipsis}
+ .classic .desk,.classic .desk.closed{grid-template-rows:minmax(0,1fr);position:relative}
+ .classic .sidebar{position:absolute;z-index:30;left:0;top:0;bottom:0;width:min(84vw,320px);overflow:auto;border-right:1px solid var(--紫);border-bottom:0;box-shadow:8px 0 30px var(--影)}
+ .classic .workspace{grid-row:1;grid-column:1}
+}
