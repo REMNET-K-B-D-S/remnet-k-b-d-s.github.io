@@ -1,4 +1,4 @@
-/* 2026秋版（classic.html）だけの手直し。本文ページには読み込まない。 */
+/* 過去のHPデザイン（classic.html）だけの手直し。本文ページには読み込まない。 */
 .classic .edition{font-size:11px;color:var(--補足);border:1px solid var(--線);border-radius:4px;padding:4px 8px;white-space:nowrap}
 .classic .to-os{font-size:12px;text-decoration:none;border:1px solid var(--紫);border-radius:4px;padding:7px 11px;white-space:nowrap}
 .classic .to-os:hover{background:var(--薄い面)}

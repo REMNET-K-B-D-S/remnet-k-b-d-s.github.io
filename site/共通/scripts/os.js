@@ -43,7 +43,6 @@
     { folder: 'つながり', icon: '🔗' },
     { id: 'contact', icon: '✉', label: '連絡先' },
     { id: 'search', icon: '🔍', label: '検索' },
-    { href: 'classic.html', icon: '💾', label: 'REMNET 2026秋' },
   ];
   const LABEL = Object.fromEntries(DESKTOP.filter(d => d.id).map(d => [d.id, d.label]));
   const ICON = { 日記: '📝', 記事: '📰', 記録: '🗂', 制作: '🧪', 案内: '📄' };
