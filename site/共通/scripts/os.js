@@ -235,12 +235,17 @@
       <label class="settings-row">本文のデザイン <select id="os-reading">
         <option value="notebook">いつものノート</option><option value="letter">余白の手紙</option>
         <option value="graph">方眼のノート</option><option value="ledger">記録の台帳</option></select></label>
-      <label class="settings-row">文字の大きさ <input id="os-size" type="range" min="14" max="24" step="1"> <span id="os-size-v"></span></label>`;
+      <label class="settings-row">文字の大きさ <input id="os-size" type="range" min="14" max="24" step="1"> <span id="os-size-v"></span></label>
+      <h1 style="margin-top:18px">住人</h1>
+      <label class="settings-row"><input id="os-alien" type="checkbox"> 👽 エイリアンをデスクトップに出す</label>`;
   }
   function bindTheme(el) {
     $$('.theme-card', el).forEach(b => b.onclick = () => setTheme(b.dataset.themeId));
     const r = $('#os-reading', el), s = $('#os-size', el), v = $('#os-size-v', el);
     r.value = look.readingStyle || 'notebook'; s.value = look.size || 16; v.textContent = s.value + 'px';
+    const al = $('#os-alien', el);
+    if (window.REMNET_ALIEN) { al.checked = window.REMNET_ALIEN.shown; al.onchange = () => window.REMNET_ALIEN.set(al.checked); }
+    else al.closest('label').hidden = true;
     r.onchange = () => { look.readingStyle = r.value; store('look', look); sendAll(); };
     s.oninput = () => { look.size = Number(s.value); v.textContent = s.value + 'px'; store('look', look); sendAll(); };
   }
